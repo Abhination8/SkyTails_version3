@@ -242,29 +242,17 @@ export default function Journey() {
       const user = await signup({
         email: data.email,
         password: data.password,
-        name: "Pet Parent", // Default name
+        name: "Pet Parent",
       });
       
-      // Note: In a real app, the `signup` would return a token or session.
-      // Here we rely on the side-effect in useAuth to store userId in localStorage.
-      // However, for the hook chain to work immediately without page reload, we might need to manually pass the ID.
-      // But useCreatePet uses useAuth().currentUserId which reads from storage.
-      // Let's assume the mutation onSuccess in useAuth sets the storage fast enough.
-      
-      // 2. Create Pet
-      // We need to pass the userId explicitly if we want to be safe, but our schema/hook might rely on context.
-      // Since useCreatePet relies on hook state which might not update instantly in same render cycle, 
-      // let's pass it if possible, OR just rely on the fact that this is a prototype.
-      // Actually, createPet mutation hook reads `currentUserId`. 
-      // We might need to force a small delay or refetch auth state. 
-      // For this prototype, let's assume `signup` sets the localStorage synchronously.
-      
+      // 2. Create Pet - passing userId explicitly to avoid race condition with hook state
       const pet = await createPet.mutateAsync({
         name: formData.name,
         type: formData.type,
         age: formData.age,
         concern: formData.concern,
-      });
+        userId: user.id,
+      } as any);
 
       // 3. Create Care Plan
       await createCarePlan.mutateAsync({
@@ -277,7 +265,6 @@ export default function Journey() {
       setLocation("/dashboard");
     } catch (error) {
       console.error(error);
-      // Errors handled by hooks (toasts)
     }
   };
 

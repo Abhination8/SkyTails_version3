@@ -23,10 +23,12 @@ export function useCreatePet() {
   const { currentUserId } = useAuth();
 
   return useMutation({
-    mutationFn: async (data: Omit<InsertPet, "userId">) => {
-      // In a real app, userId usually comes from the session cookie on backend.
-      // For this prototype schema, we send it explicitly if needed, but the hook manages it.
-      const payload = { ...data, userId: currentUserId };
+    mutationFn: async (data: Partial<InsertPet>) => {
+      // Prioritize explicit userId, fallback to hook state
+      const payload = { 
+        ...data, 
+        userId: data.userId || currentUserId 
+      };
       
       const res = await fetch(api.pets.create.path, {
         method: api.pets.create.method,
