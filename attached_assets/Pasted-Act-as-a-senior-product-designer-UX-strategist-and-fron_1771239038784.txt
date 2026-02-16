@@ -1,0 +1,240 @@
+Act as a senior product designer, UX strategist, and frontend engineer.
+
+Build a HIGH-FIDELITY interactive website prototype for a pet financial platform called “SkyTails”.
+
+IMPORTANT:
+This is Version 3 of an experimental UX strategy.
+The experience must be emotional, storytelling-driven, and based on Jobs-To-Be-Done (JTBD).
+
+The product should feel like a PET JOURNEY first and a FINANCIAL PLATFORM second.
+
+--------------------------------------------------
+TECH STACK
+--------------------------------------------------
+React
+TailwindCSS
+Framer Motion
+Single Page App with mock routing
+No backend required (use mock state)
+
+Create pages:
+- /landing
+- /journey
+- /dashboard
+- /profile
+
+--------------------------------------------------
+GLOBAL DESIGN PRINCIPLES
+--------------------------------------------------
+Minimalist Apple-style design.
+Large whitespace.
+Soft emotional tone.
+Pet-first storytelling.
+
+Avoid:
+- Dense fintech UI
+- Complex tables
+- Long forms on landing page
+
+Use:
+- Smooth fade animations
+- Calm blue + white palette
+- Large typography
+
+--------------------------------------------------
+USER FLOW OVERVIEW
+--------------------------------------------------
+
+PUBLIC EXPERIENCE:
+Landing → Pet Journey Builder → Future Map → Contribution Selection → Signup
+
+AUTHENTICATED EXPERIENCE:
+Dashboard → My Pet → My Care Fund → Profile & Verification
+
+--------------------------------------------------
+SECTION 1 – EMOTIONAL HERO (/landing)
+--------------------------------------------------
+Headline:
+"Every pet has a future. Let’s build theirs together."
+
+Subtext:
+"A smarter, kinder way to prepare for the life you’re building with them."
+
+Primary CTA:
+Start Your Pet Journey →
+
+Hero must include emotional pet imagery and soft animation.
+
+--------------------------------------------------
+SECTION 2 – PET IDENTITY SELECTION (/journey)
+--------------------------------------------------
+Interactive cards:
+Dog
+Cat
+Other
+
+Selecting updates background subtly.
+
+--------------------------------------------------
+SECTION 3 – STORY BUILDER
+--------------------------------------------------
+Ask 3 questions:
+Pet Name (input)
+Age (slider)
+Biggest Concern (chips):
+- Unexpected vet bills
+- Long-term health
+- Emergency savings
+
+Display a LIVE "Pet Future Card" preview that updates as user answers.
+
+--------------------------------------------------
+SECTION 4 – FUTURE MAP VISUALIZATION
+--------------------------------------------------
+Generate a visual timeline:
+
+Title example:
+"Luna’s Care Journey"
+
+Stages:
+Early Years
+Prime Health
+Senior Care
+
+Add soft animated icons and progress markers.
+
+--------------------------------------------------
+SECTION 5 – CONTRIBUTION SELECTION (CRITICAL)
+--------------------------------------------------
+After Future Map, show:
+
+"Choose how you want to begin your Pet’s Care Fund"
+
+Three animated cards:
+
+Starter Care — $5/month
+Balanced Care — $10/month
+Future Ready — $15/month
+
+Each card shows:
+- Soft growth projection
+- Emotional benefit copy
+- Timeline preview updating
+
+Selecting a plan saves state.
+
+--------------------------------------------------
+SECTION 6 – SIGNUP MOMENT
+--------------------------------------------------
+Show message:
+
+"Your pet’s future is ready. Save their journey to continue."
+
+Fields:
+Email
+Password
+
+After signup:
+Redirect to /dashboard.
+
+--------------------------------------------------
+AUTHENTICATED EXPERIENCE
+--------------------------------------------------
+
+SECTION 7 – DASHBOARD HOME (/dashboard)
+--------------------------------------------------
+Create a calm emotional dashboard with modules:
+
+1. PET IDENTITY CARD
+- Avatar placeholder
+- Name
+- Age stage
+- Care timeline progress
+
+2. INVESTMENT OVERVIEW
+- Selected contribution ($5/$10/$15)
+- Mock growth chart
+- Projected care fund value
+
+3. CARE READINESS SCORE
+Display percentage (e.g., 42%)
+Increase when profile sections complete.
+
+4. ENGAGEMENT WIDGET
+AI-style pet insight message.
+
+--------------------------------------------------
+SECTION 8 – PROFILE NAVIGATION
+--------------------------------------------------
+Top navigation tabs:
+Home
+My Pet
+My Care Fund
+Profile & Verification
+
+--------------------------------------------------
+MY PET PAGE
+--------------------------------------------------
+Fields:
+Breed
+Health Notes
+Upload Avatar (mock)
+
+Updates dashboard preview instantly.
+
+--------------------------------------------------
+MY CARE FUND PAGE
+--------------------------------------------------
+Show:
+Contribution amount
+Adjust contribution slider
+Investment preferences toggle (Conservative / Balanced / Growth)
+
+--------------------------------------------------
+PROFILE & VERIFICATION PAGE
+--------------------------------------------------
+Mock fields:
+Address
+ID Upload placeholder
+Phone
+
+Show completion progress bar.
+
+--------------------------------------------------
+ANIMATIONS
+--------------------------------------------------
+Use Framer Motion for:
+- Section transitions
+- Card hover effects
+- Timeline animation
+- Dashboard fade-in
+
+--------------------------------------------------
+STATE MANAGEMENT
+--------------------------------------------------
+Use React state to store:
+petName
+petType
+petAge
+concern
+selectedContribution
+profileCompletion
+
+--------------------------------------------------
+OUTPUT REQUIREMENTS
+--------------------------------------------------
+Generate FULL React project with:
+
+Reusable components:
+Hero
+PetSelector
+StoryBuilder
+FutureMap
+ContributionCards
+DashboardModules
+ProfileTabs
+
+Include clean folder structure and modern UI styling.
+
+The final result must feel like:
+An emotional pet journey that naturally evolves into a financial preparedness platform.
