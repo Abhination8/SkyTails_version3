@@ -10,6 +10,9 @@ import Journey from "@/pages/Journey";
 import Dashboard from "@/pages/Dashboard";
 import Profile from "@/pages/Profile";
 import Login from "@/pages/Login";
+import MyPet from "@/pages/MyPet";
+import MyCareFund from "@/pages/MyCareFund";
+import ProfileVerification from "@/pages/ProfileVerification";
 
 function Router() {
   return (
@@ -19,6 +22,9 @@ function Router() {
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/profile" component={Profile} />
       <Route path="/login" component={Login} />
+      <Route path="/mypet" component={MyPet} />
+      <Route path="/carefund" component={MyCareFund} />
+      <Route path="/verification" component={ProfileVerification} />
       <Route component={NotFound} />
     </Switch>
   );
